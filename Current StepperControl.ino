@@ -1,4 +1,4 @@
-// Working version 10th Dec 2026 - 
+// revised Dec 10th 2026
 
 
 #include <Arduino.h>
@@ -20,11 +20,10 @@ struct WifiCreds {
 };
 
 const WifiCreds nets[] = {
-  {"wifi1",     "pass1"},
-  {"wifi2", "pass2"},
-  {"wifi3",  "pass3"}
+  { "WIFI_SSID_1", "WIFI_PASS_1" },
+  { "WIFI_SSID_2", "WIFI_PASS_2" },
+  { "WIFI_SSID_3", "WIFI_PASS_3" }
 };
-
 const int NUM_NETS = sizeof(nets) / sizeof(nets[0]);
 const char* MDNS_NAME = "motorcontrol"; // Accessible at http://motorcontrol.local
 
@@ -140,12 +139,23 @@ int  contSpeedPct   = 75;
 int  jogSpeedPct    = 50;
 int  angleSpeedPct  = 50;
 int  targetAngleDeg = 90;
-bool motorEnabled   = true; // true = Shaft Locked (ENA LOW)
+bool motorEnabled   = true; // true = Shaft Locked (ENA HIGH with +5V OPTO)
 bool uiDirty        = true;
 String ipText       = "Offline (Touch Ready)";
 
 hw_timer_t *stepTimer = NULL;
 portMUX_TYPE timerMux = portMUX_INITIALIZER_UNLOCKED;
+
+// Fine 1-unit steps below 5 (1..5), 5-unit steps from 5 upward (5, 10, 15...)
+int stepDownValue(int val, int minVal = 1) {
+  if (val <= 5) return max(minVal, val - 1);
+  return max(5, val - 5);
+}
+
+int stepUpValue(int val, int maxVal) {
+  if (val < 5) return min(maxVal, val + 1);
+  return min(maxVal, val + 5);
+}
 
 uint32_t speedPctToHalfPeriodUs(int pct) {
   pct = constrain(pct, 1, 100);
@@ -182,7 +192,7 @@ void applyTimerSpeed(int speedPct) {
   timerAlarm(stepTimer, halfUs, true, 0);
 }
 
-// LOW = Shaft Locked (Enabled), HIGH = Shaft Released (Free)
+// Common Anode (+5V on OPTO): HIGH turns optocoupler OFF (Locks shaft), LOW disables shaft
 void applyMotorEnable() {
   digitalWrite(ENA_PIN, motorEnabled ? HIGH : LOW);
   if (!motorEnabled) {
@@ -391,24 +401,24 @@ void handleTouch() {
       } else if (hitTest(BTN_STOP, tx, ty)) {
         stopMotor();
       } else if (hitTest(BTN_CONT_DEC, tx, ty)) {
-        contSpeedPct = max(5, contSpeedPct - 5);
+        contSpeedPct = stepDownValue(contSpeedPct, 1);
         if (currentMode == MODE_CONTINUOUS) applyTimerSpeed(contSpeedPct);
         uiDirty = true;
       } else if (hitTest(BTN_CONT_INC, tx, ty)) {
-        contSpeedPct = min(100, contSpeedPct + 5);
+        contSpeedPct = stepUpValue(contSpeedPct, 100);
         if (currentMode == MODE_CONTINUOUS) applyTimerSpeed(contSpeedPct);
         uiDirty = true;
       } else if (hitTest(BTN_JOG_DEC, tx, ty)) {
-        jogSpeedPct = max(5, jogSpeedPct - 5);
+        jogSpeedPct = stepDownValue(jogSpeedPct, 1);
         uiDirty = true;
       } else if (hitTest(BTN_JOG_INC, tx, ty)) {
-        jogSpeedPct = min(100, jogSpeedPct + 5);
+        jogSpeedPct = stepUpValue(jogSpeedPct, 100);
         uiDirty = true;
       } else if (hitTest(BTN_ANG_DEC, tx, ty)) {
-        targetAngleDeg = max(5, targetAngleDeg - 15);
+        targetAngleDeg = stepDownValue(targetAngleDeg, 1);
         uiDirty = true;
       } else if (hitTest(BTN_ANG_INC, tx, ty)) {
-        targetAngleDeg = min(3600, targetAngleDeg + 15);
+        targetAngleDeg = stepUpValue(targetAngleDeg, 3600);
         uiDirty = true;
       } else if (hitTest(BTN_ANG_FWD, tx, ty)) {
         startAngleMove(true);
@@ -460,7 +470,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
     <button class="blue" onclick="cmd('/ccw')">CCW</button>
     <button class="red" onclick="cmd('/stop')">STOP</button>
   </div>
-  <input type="range" id="cs" min="5" max="100" value="75" oninput="spd('cont',this.value)">
+  <input type="range" id="cs" min="1" max="100" value="75" oninput="spd('cont',this.value)">
   <div>Speed: <span id="csv">75</span>%</div>
 </div>
 
@@ -470,7 +480,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
     <button class="blue" onpointerdown="cmd('/jog?d=1')" onpointerup="cmd('/stop')" onpointerleave="cmd('/stop')">JOG FWD</button>
     <button class="blue" onpointerdown="cmd('/jog?d=0')" onpointerup="cmd('/stop')" onpointerleave="cmd('/stop')">JOG BWD</button>
   </div>
-  <input type="range" id="js" min="5" max="100" value="50" oninput="spd('jog',this.value)">
+  <input type="range" id="js" min="1" max="100" value="50" oninput="spd('jog',this.value)">
   <div>Jog Speed: <span id="jsv">50</span>%</div>
 </div>
 
@@ -523,7 +533,7 @@ void setupWebRoutes() {
     server.send(200, "text/plain", "OK");
   });
   server.on("/spd", []() {
-    int v = constrain(server.arg("v").toInt(), 5, 100);
+    int v = constrain(server.arg("v").toInt(), 1, 100);
     if (server.arg("t") == "cont") {
       contSpeedPct = v;
       if (currentMode == MODE_CONTINUOUS) applyTimerSpeed(contSpeedPct);
