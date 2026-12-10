@@ -1,4 +1,4 @@
-# MagLoopControl — ESP32 CYD Stepper Controller & Pendant
+# Stepper or Possible MagLoop Control — ESP32 CYD Stepper Controller & Pendant
 
 Touchscreen and Wi-Fi web pendant controller for a **Leadshine DM422C** (and compatible `OPTO`-input digital stepper drivers) built around the **2-USB ESP32-2432S028 ("Cheap Yellow Display" / CYD)** and a **piggybacked 74HCT32** 5V line driver.
 
@@ -50,21 +50,26 @@ On the 2-USB `ESP32-2432S028`, `GPIO 22` is routed in parallel to both **`CN1`**
 
 ## Complete Wiring Map
 
-### 1. CYD Edge Connectors & 5V Rail $ightarrow$ Piggybacked 74HCT32
+### 1. CYD Edge Connectors & 5V Rail $
+ightarrow$ Piggybacked 74HCT32
 
 ![74HCT32 Pinout Diagram](docs/74hct32_pinout.svg)
 
 | Signal / Rail | Source | 74HCT32 Pin | Notes |
 | :--- | :--- | :--- | :--- |
-| **Step Pulse (`PUL`)** | **CYD `P3` $ightarrow$ Pin 3** *(bridged to `GPIO 26`)* | **Pin 1** (`1A`) | Matches `PUL_PIN = 26` in firmware |
-| **Direction (`DIR`)** | **CYD `CN1` $ightarrow$ `IO22`** | **Pin 4** (`2A`) | 3.3V logic input |
-| **Enable (`ENA`)** | **CYD `CN1` $ightarrow$ `IO27`** | **Pin 9** (`3A`) | 3.3V logic input |
+| **Step Pulse (`PUL`)** | **CYD `P3` $
+ightarrow$ Pin 3** *(bridged to `GPIO 26`)* | **Pin 1** (`1A`) | Matches `PUL_PIN = 26` in firmware |
+| **Direction (`DIR`)** | **CYD `CN1` $
+ightarrow$ `IO22`** | **Pin 4** (`2A`) | 3.3V logic input |
+| **Enable (`ENA`)** | **CYD `CN1` $
+ightarrow$ `IO27`** | **Pin 9** (`3A`) | 3.3V logic input |
 | **+5V Supply (`VCC`)** | **5V Buck Converter `+5V`** *(shared with CYD `P5 -> VIN`)* | **Pin 14** (`VCC`) | Powers 5V logic outputs |
 | **Common Ground** | **5V Buck Converter `GND`** *(shared with CYD `P5 -> GND`)* | **Pin 7** (`GND`) | Shared logic ground reference |
 | **Unused Gate Inputs** | **74HCT32 `Pin 7` (`GND`)** | **Pins 2, 5, 10, 12, 13** | Ties `1B, 2B, 3B, 4A, 4B` to `0V` so gates act as non-inverting buffers |
 | **Unused Gate Output** | **Pin 11** (`4Y`) | *Leave open* | Never tie an active output pin to `GND` or `+5V` |
 
-### 2. Piggybacked 74HCT32 $ightarrow$ Leadshine DM422C (Common Anode)
+### 2. Piggybacked 74HCT32 $
+ightarrow$ Leadshine DM422C (Common Anode)
 
 | Signal / Rail | Source | DM422C Terminal | Notes |
 | :--- | :--- | :--- | :--- |
