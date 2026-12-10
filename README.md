@@ -4,6 +4,8 @@ Touchscreen and Wi-Fi web pendant controller for a **Leadshine DM422C** (and com
 
 Note - the DM stepper driver needs ENA, PULSE and DIR. There are not enough free IO connections on a standard CYD so you need to manually cut the IO22 connection on P3 (this is doubled up anyway - it exists on the other connector) and then make a manual wire add to IO26 on the ESP32 castellated pin directly to the leg of P3 AFTER the cut track, so that gives you a JS adaptor connection "direct" to IO26 
 
+Also - the reason for using a piggybacked pair of 74HCT32 is that one device cannot drive enough current to switch the Leadshine opto isolator. A better solution would be to use a commercial level shifter or another "74" logic device that can cope with the current pull. 
+
 ![System Wiring Schematic](docs/wiring_schematic.svg)
 
 ---
