@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="820" height="520" fill="#0f172a" rx="12"/>
+  <text x="410" y="36" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="bold">74HCT32 (14-Pin DIP) — Piggybacked Line Driver Pinout</text>
+  <text x="410" y="58" text-anchor="middle" fill="#94a3b8" font-size="13">Two 74HCT32 ICs stacked pin-for-pin (notches aligned) to double output current drive</text>
+
+  <!-- IC Body -->
+  <rect x="310" y="95" width="200" height="365" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
+  <!-- Orientation Notch -->
+  <path d="M 385 95 A 25 25 0 0 0 435 95" fill="#0f172a" stroke="#64748b" stroke-width="2.5"/>
+  <circle cx="335" cy="118" r="7" fill="#64748b"/>
+  <text x="410" y="265" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="bold">74HCT32</text>
+  <text x="410" y="287" text-anchor="middle" fill="#94a3b8" font-size="12">(2&#215; Stacked)</text>
+  <text x="410" y="307" text-anchor="middle" fill="#5eead4" font-size="11">Notch Facing UP</text>
+
+  <!-- Left Pins (1 to 7) -->
+  <g font-size="12" font-weight="bold">
+    <!-- Pin 1 -->
+    <rect x="282" y="122" width="28" height="18" fill="#f59e0b"/>
+    <text x="322" y="136" fill="#f8fafc">1 (1A)</text>
+    <text x="272" y="136" text-anchor="end" fill="#fbbf24">CYD P3 Pin 3 (PUL_PIN = 26)</text>
+
+    <!-- Pin 2 -->
+    <rect x="282" y="168" width="28" height="18" fill="#64748b"/>
+    <text x="322" y="182" fill="#cbd5e1">2 (1B)</text>
+    <text x="272" y="182" text-anchor="end" fill="#94a3b8">Tie to Pin 7 (GND)</text>
+
+    <!-- Pin 3 -->
+    <rect x="282" y="214" width="28" height="18" fill="#f59e0b"/>
+    <text x="322" y="228" fill="#f8fafc">3 (1Y)</text>
+    <text x="272" y="228" text-anchor="end" fill="#fbbf24">DM422C PUL (5V Pulse Out)</text>
+
+    <!-- Pin 4 -->
+    <rect x="282" y="260" width="28" height="18" fill="#38bdf8"/>
+    <text x="322" y="274" fill="#f8fafc">4 (2A)</text>
+    <text x="272" y="274" text-anchor="end" fill="#38bdf8">CYD CN1 IO22 (DIR_PIN)</text>
+
+    <!-- Pin 5 -->
+    <rect x="282" y="306" width="28" height="18" fill="#64748b"/>
+    <text x="322" y="320" fill="#cbd5e1">5 (2B)</text>
+    <text x="272" y="320" text-anchor="end" fill="#94a3b8">Tie to Pin 7 (GND)</text>
+
+    <!-- Pin 6 -->
+    <rect x="282" y="352" width="28" height="18" fill="#38bdf8"/>
+    <text x="322" y="366" fill="#f8fafc">6 (2Y)</text>
+    <text x="272" y="366" text-anchor="end" fill="#38bdf8">DM422C DIR (5V Dir Out)</text>
+
+    <!-- Pin 7 -->
+    <rect x="282" y="398" width="28" height="18" fill="#94a3b8"/>
+    <text x="322" y="412" fill="#f8fafc">7 (GND)</text>
+    <text x="272" y="412" text-anchor="end" fill="#e2e8f0">Common Ground (0V)</text>
+  </g>
+
+  <!-- Right Pins (14 down to 8) -->
+  <g font-size="12" font-weight="bold">
+    <!-- Pin 14 -->
+    <rect x="510" y="122" width="28" height="18" fill="#ef4444"/>
+    <text x="498" y="136" text-anchor="end" fill="#f8fafc">14 (VCC)</text>
+    <text x="548" y="136" fill="#ef4444">+5V Supply Rail</text>
+
+    <!-- Pin 13 -->
+    <rect x="510" y="168" width="28" height="18" fill="#64748b"/>
+    <text x="498" y="182" text-anchor="end" fill="#cbd5e1">13 (4B)</text>
+    <text x="548" y="182" fill="#94a3b8">Tie to Pin 7 (GND)</text>
+
+    <!-- Pin 12 -->
+    <rect x="510" y="214" width="28" height="18" fill="#64748b"/>
+    <text x="498" y="228" text-anchor="end" fill="#cbd5e1">12 (4A)</text>
+    <text x="548" y="228" fill="#94a3b8">Tie to Pin 7 (GND)</text>
+
+    <!-- Pin 11 -->
+    <rect x="510" y="260" width="28" height="18" fill="#dc2626"/>
+    <text x="498" y="274" text-anchor="end" fill="#fca5a5">11 (4Y)</text>
+    <text x="548" y="274" fill="#fca5a5">LEAVE OPEN (Unused Output)</text>
+
+    <!-- Pin 10 -->
+    <rect x="510" y="306" width="28" height="18" fill="#64748b"/>
+    <text x="498" y="320" text-anchor="end" fill="#cbd5e1">10 (3B)</text>
+    <text x="548" y="320" fill="#94a3b8">Tie to Pin 7 (GND)</text>
+
+    <!-- Pin 9 -->
+    <rect x="510" y="352" width="28" height="18" fill="#22c55e"/>
+    <text x="498" y="366" text-anchor="end" fill="#f8fafc">9 (3A)</text>
+    <text x="548" y="366" fill="#22c55e">CYD CN1 IO27 (ENA_PIN)</text>
+
+    <!-- Pin 8 -->
+    <rect x="510" y="398" width="28" height="18" fill="#22c55e"/>
+    <text x="498" y="412" text-anchor="end" fill="#f8fafc">8 (3Y)</text>
+    <text x="548" y="412" fill="#22c55e">DM422C ENA (5V ENA Out)</text>
+  </g>
+
+  <text x="410" y="492" text-anchor="middle" fill="#94a3b8" font-size="12">Production Note: A single 74ACT32 (±24 mA output drive) can replace the stacked 74HCT32 pair in the exact same socket.</text>
+</svg>

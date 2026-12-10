@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1160" height="660" fill="#0f172a" rx="12"/>
+  <text x="580" y="38" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="bold">MagLoopControl — System Wiring &amp; Hardware Modification Schematic</text>
+  <text x="580" y="60" text-anchor="middle" fill="#94a3b8" font-size="13">ESP32-2432S028 (2-USB CYD) + Piggybacked 74HCT32 + Leadshine DM422C (Common Anode +5V on OPTO)</text>
+
+  <!-- ================= BLOCK 1: ESP32 CYD ================= -->
+  <rect x="35" y="95" width="320" height="390" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <rect x="35" y="95" width="320" height="36" rx="10" fill="#1d4ed8"/>
+  <text x="195" y="118" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">ESP32-2432S028 (2-USB CYD)</text>
+
+  <!-- ESP32 GPIO 26 Box -->
+  <rect x="55" y="150" width="135" height="58" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="122" y="172" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">ESP32 Module</text>
+  <text x="122" y="192" text-anchor="middle" fill="#f8fafc" font-size="12">Pin 11 (GPIO 26)</text>
+
+  <!-- P3 Connector Box -->
+  <rect x="210" y="145" width="130" height="90" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+  <text x="275" y="164" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="bold">Port P3 (4-Pin JST)</text>
+  <text x="275" y="182" text-anchor="middle" fill="#94a3b8" font-size="11">Pin 1: GND | Pin 2: IO21</text>
+  <text x="275" y="202" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">Pin 3: Cut IO22 Pad</text>
+  <text x="275" y="220" text-anchor="middle" fill="#94a3b8" font-size="11">Pin 4: IO35</text>
+
+  <!-- Jumper Wire GPIO 26 -> P3 Pin 3 -->
+  <path d="M 190 185 L 210 198" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,2" marker-end="url(#arrow-amber)"/>
+  <text x="122" y="226" text-anchor="middle" fill="#fbbf24" font-size="10">30 AWG Jumper Wire</text>
+  <text x="122" y="239" text-anchor="middle" fill="#fca5a5" font-size="10">(Trace to CN1 IO22 cut)</text>
+
+  <!-- CN1 Connector Box -->
+  <rect x="55" y="262" width="285" height="95" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+  <text x="197" y="282" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="bold">Port CN1 (4-Pin JST)</text>
+  <text x="197" y="302" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">Pin 2: IO22 (DIR_PIN)</text>
+  <text x="197" y="324" text-anchor="middle" fill="#22c55e" font-size="12" font-weight="bold">Pin 3: IO27 (ENA_PIN)</text>
+  <text x="197" y="344" text-anchor="middle" fill="#94a3b8" font-size="11">Pin 1: GND | Pin 4: 3.3V</text>
+
+  <!-- P5 Power Connector Box -->
+  <rect x="55" y="376" width="285" height="88" rx="6" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="197" y="396" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="bold">Port P5 (Power Input)</text>
+  <text x="197" y="418" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="bold">VIN (+5V DC)</text>
+  <text x="197" y="440" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="bold">GND (Common Ground)</text>
+
+  <!-- ================= BLOCK 2: 5V BUCK CONVERTER ================= -->
+  <rect x="35" y="515" width="320" height="110" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+  <text x="195" y="540" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="bold">5V DC Buck Converter</text>
+  <text x="195" y="564" text-anchor="middle" fill="#ef4444" font-size="13" font-weight="bold">+5V Out  &#8594;  CYD VIN, 74HCT32 VCC, DM422C OPTO</text>
+  <text x="195" y="586" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="bold">GND Out  &#8594;  CYD GND, 74HCT32 Pin 7 &amp; Gate Ties</text>
+  <text x="195" y="608" text-anchor="middle" fill="#fbbf24" font-size="11">NOTE: Disconnect +5V from CYD P5 before flashing via USB!</text>
+
+  <!-- ================= BLOCK 3: PIGGYBACKED 74HCT32 ================= -->
+  <rect x="445" y="95" width="310" height="430" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <rect x="445" y="95" width="310" height="36" rx="10" fill="#0f766e"/>
+  <text x="600" y="118" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">2&#215; 74HCT32 (Piggybacked)</text>
+  <text x="600" y="148" text-anchor="middle" fill="#5eead4" font-size="11">Stacked pin-for-pin (~8–10 mA drive per line)</text>
+
+  <!-- 74HCT32 Pin Rows -->
+  <g font-size="12" font-weight="bold">
+    <!-- Pin 14 VCC -->
+    <rect x="465" y="162" width="270" height="32" rx="5" fill="#0f172a" stroke="#ef4444"/>
+    <text x="600" y="182" text-anchor="middle" fill="#ef4444">Pin 14 (VCC) &#8592; +5V Rail</text>
+
+    <!-- Gate 1: PUL -->
+    <rect x="465" y="206" width="270" height="46" rx="5" fill="#0f172a" stroke="#f59e0b"/>
+    <text x="480" y="233" fill="#fbbf24">Pin 1 (1A) &#8592; PUL</text>
+    <text x="720" y="233" text-anchor="end" fill="#fbbf24">Pin 3 (1Y) &#8594; 5V PUL</text>
+
+    <!-- Gate 2: DIR -->
+    <rect x="465" y="264" width="270" height="46" rx="5" fill="#0f172a" stroke="#38bdf8"/>
+    <text x="480" y="291" fill="#38bdf8">Pin 4 (2A) &#8592; DIR</text>
+    <text x="720" y="291" text-anchor="end" fill="#38bdf8">Pin 6 (2Y) &#8594; 5V DIR</text>
+
+    <!-- Gate 3: ENA -->
+    <rect x="465" y="322" width="270" height="46" rx="5" fill="#0f172a" stroke="#22c55e"/>
+    <text x="480" y="349" fill="#22c55e">Pin 9 (3A) &#8592; ENA</text>
+    <text x="720" y="349" text-anchor="end" fill="#22c55e">Pin 8 (3Y) &#8594; 5V ENA</text>
+
+    <!-- Ground Ties & Pin 7 -->
+    <rect x="465" y="382" width="270" height="66" rx="5" fill="#0f172a" stroke="#64748b"/>
+    <text x="600" y="403" text-anchor="middle" fill="#cbd5e1">Pin 7 (GND) &#8592; Common GND</text>
+    <text x="600" y="422" text-anchor="middle" fill="#94a3b8" font-size="11">Tie Pins 2, 5, 10, 12, 13 to Pin 7 (GND)</text>
+    <text x="600" y="439" text-anchor="middle" fill="#f87171" font-size="11">Leave Pin 11 (4Y Output) OPEN</text>
+  </g>
+
+  <!-- ================= BLOCK 4: LEADSHINE DM422C ================= -->
+  <rect x="845" y="95" width="280" height="430" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <rect x="845" y="95" width="280" height="36" rx="10" fill="#7c2d12"/>
+  <text x="985" y="118" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">Leadshine DM422C Driver</text>
+  <text x="985" y="148" text-anchor="middle" fill="#fdba74" font-size="11">Common Anode Control Interface</text>
+
+  <g font-size="12" font-weight="bold">
+    <rect x="865" y="162" width="240" height="36" rx="5" fill="#0f172a" stroke="#ef4444"/>
+    <text x="880" y="185" fill="#ef4444">OPTO &#8592; +5V Rail (Common Anode)</text>
+
+    <rect x="865" y="210" width="240" height="38" rx="5" fill="#0f172a" stroke="#f59e0b"/>
+    <text x="880" y="234" fill="#fbbf24">PUL &#8592; Step Pulse (5V)</text>
+
+    <rect x="865" y="260" width="240" height="38" rx="5" fill="#0f172a" stroke="#38bdf8"/>
+    <text x="880" y="284" fill="#38bdf8">DIR &#8592; Direction (0V CW / 5V CCW)</text>
+
+    <rect x="865" y="310" width="240" height="48" rx="5" fill="#0f172a" stroke="#22c55e"/>
+    <text x="880" y="331" fill="#22c55e">ENA &#8592; Enable Control</text>
+    <text x="880" y="348" fill="#94a3b8" font-size="10">5V = LOCKED | 0V = FREE (Released)</text>
+
+    <!-- Stepper Motor & Power Terminals -->
+    <rect x="865" y="376" width="240" height="126" rx="6" fill="#0f172a" stroke="#64748b"/>
+    <text x="985" y="398" text-anchor="middle" fill="#f8fafc">Motor &amp; High-Voltage Power</text>
+    <text x="985" y="420" text-anchor="middle" fill="#cbd5e1" font-size="11">A+ / A-  &#8594;  Stepper Coil Phase A</text>
+    <text x="985" y="439" text-anchor="middle" fill="#cbd5e1" font-size="11">B+ / B-  &#8594;  Stepper Coil Phase B</text>
+    <text x="985" y="462" text-anchor="middle" fill="#fca5a5" font-size="11">+V / GND  &#8594;  12V–24V DC Motor PSU</text>
+    <text x="985" y="482" text-anchor="middle" fill="#94a3b8" font-size="10">Default Microstep: 1600 pulses/rev</text>
+  </g>
+
+  <!-- ================= CONNECTING WIRES ================= -->
+  <!-- P3 Pin 3 -> 74HCT32 Pin 1 (PUL) -->
+  <path d="M 340 198 L 400 198 L 400 229 L 465 229" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
+  <text x="402" y="190" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold">PUL (GPIO 26)</text>
+
+  <!-- CN1 IO22 -> 74HCT32 Pin 4 (DIR) -->
+  <path d="M 340 298 L 465 287" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <text x="402" y="282" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">DIR (IO22)</text>
+
+  <!-- CN1 IO27 -> 74HCT32 Pin 9 (ENA) -->
+  <path d="M 340 322 L 400 322 L 400 345 L 465 345" fill="none" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <text x="402" y="362" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="bold">ENA (IO27)</text>
+
+  <!-- 74HCT32 -> DM422C Signals -->
+  <path d="M 735 229 L 865 229" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
+  <path d="M 735 287 L 865 279" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 735 345 L 865 334" fill="none" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+
+  <!-- +5V Rail Distribution -->
+  <path d="M 355 558 L 420 558 L 420 178 L 465 178" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrow-red)"/>
+  <path d="M 420 178 L 420 80 L 800 80 L 800 180 L 865 180" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrow-red)"/>
+  <path d="M 195 515 L 195 464" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrow-red)"/>
+
+  <!-- GND Distribution -->
+  <path d="M 355 582 L 432 582 L 432 415 L 465 415" fill="none" stroke="#94a3b8" stroke-width="2"/>
+</svg>
